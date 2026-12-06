@@ -52,7 +52,7 @@ if not hora.empty:
     b.subheader("Por hora do dia (Brasília)")
     h = hora.set_index("hora")["posts"].reindex(range(24), fill_value=0)
     b.bar_chart(h)
-per = ler("q8_periodo_do_dia")
+per = ler("q7_periodo_do_dia")
 if not per.empty:
     st.subheader("Por período do dia")
     st.bar_chart(per.set_index("periodo")["posts"])
@@ -71,10 +71,6 @@ comb = ler("q6_combinacoes")
 if not comb.empty:
     st.subheader("Combinações mais frequentes (tela + criança/escola)")
     st.dataframe(comb, use_container_width=True, hide_index=True)
-tags = ler("q7_hashtags")
-if not tags.empty:
-    st.subheader("Hashtags")
-    st.bar_chart(tags.set_index("hashtag")["posts"])
 
 st.divider()
 st.caption("Privacidade (LGPD): o painel mostra só contagens. Textos das publicações não são exibidos; "

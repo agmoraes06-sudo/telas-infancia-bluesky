@@ -1,5 +1,5 @@
 #!/bin/bash
-# Roda as 8 consultas HiveQL e salva os resultados em resultados/*.csv
+# Roda as 7 consultas HiveQL e salva os resultados em resultados/*.csv
 cd "$(dirname "$0")/.."
 mkdir -p resultados
 for f in hive/sql/consultas/q*.sql; do
