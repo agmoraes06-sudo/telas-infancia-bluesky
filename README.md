@@ -94,7 +94,7 @@ indícios, não como retrato da população.
 
 - Só dados **públicos** do Bluesky; sem dados de alunos, famílias ou funcionários da escola.
 - **Minimização:** filtro por idioma (português) e por tema; o **DID e a URI do autor nunca são guardados**.
-  Links e menções (@) são removidos do texto.
+  Links e menções (@) são substituídos do texto.
 - **Pseudonimização:** autor e post viram *hashes com sal* secreto (`AUTHOR_SALT`, no `.env`, fora do Git).
 - O painel mostra **somente contagens**; textos de publicações não são exibidos.
 - O texto bruto ainda é dado de pessoas e pode conter nomes: por isso fica apenas no ambiente local de análise.
@@ -116,5 +116,5 @@ indícios, não como retrato da população.
 
 ## Interação com a organização parceira
 
-A proposta foi apresentada à coordenação da Escola Cristã de Trindade em 04/12/2026; o registro está na ata
+A proposta foi apresentada à coordenação da Escola Cristã de Trindade em 24/11/2026; o registro está na ata
 anexada ao relatório técnico.
