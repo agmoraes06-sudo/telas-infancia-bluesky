@@ -1,0 +1,11 @@
+# Segredos, dados e lixo: NUNCA vao para o repositorio
+.env
+data/
+*.jsonl
+.venv/
+__pycache__/
+.DS_Store
+__MACOSX/
+resultados/*
+!resultados/.gitkeep
+*.zip

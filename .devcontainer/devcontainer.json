@@ -1,0 +1,7 @@
+{
+  "name": "Bluesky telas (Docker + Python)",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "features": { "ghcr.io/devcontainers/features/docker-in-docker:2": {} },
+  "forwardPorts": [8501, 9870],
+  "hostRequirements": { "cpus": 2, "memory": "8gb" }
+}

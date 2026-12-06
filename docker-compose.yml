@@ -1,0 +1,60 @@
+# Ambiente local: HDFS (namenode + datanode) e Hive (HiveServer2 em modo local).
+# A pasta de dados do coletor e montada so para leitura em /entrada.
+name: bluesky-telas
+services:
+  namenode:
+    image: apache/hadoop:3.3.6
+    container_name: namenode
+    hostname: namenode
+    user: root
+    command: ["hdfs", "namenode"]
+    env_file: ./hadoop.env
+    environment:
+      ENSURE_NAMENODE_DIR: /hdfs/name
+    ports:
+      - "9870:9870"
+    volumes:
+      - namenode_data:/hdfs
+      - ${DADOS_COLETOR:-./ingestion/src/data}:/entrada:ro
+
+  datanode:
+    image: apache/hadoop:3.3.6
+    container_name: datanode
+    hostname: datanode
+    user: root
+    command: ["hdfs", "datanode"]
+    env_file: ./hadoop.env
+    depends_on:
+      - namenode
+    volumes:
+      - datanode_data:/hdfs
+
+  hive:
+    image: apache/hive:3.1.3
+    container_name: hive
+    hostname: hive
+    user: root
+    environment:
+      HADOOP_HEAPSIZE: "2048"
+      HADOOP_CLIENT_OPTS: "-Xmx2g"
+    depends_on:
+      - namenode
+      - datanode
+    entrypoint: ["bash", "-c"]
+    command:
+      - |
+        if [ ! -d /opt/hive/data/metastore_db ]; then
+          /opt/hive/bin/schematool -dbType derby -initSchema
+        fi
+        exec /opt/hive/bin/hive --service hiveserver2
+    ports:
+      - "10002:10002"
+    volumes:
+      - ./hive/conf/hive-site.xml:/opt/hive/conf/hive-site.xml:ro
+      - ./hive/sql:/sql:ro
+      - hive_meta:/opt/hive/data
+
+volumes:
+  namenode_data:
+  datanode_data:
+  hive_meta:
